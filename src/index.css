@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #050505;
+  --ink: #ffffff;
+  --accent: #0052FF; /* Base Blue */
+  --accent-soft: rgba(0, 82, 255, 0.1);
+}
+
+body {
+  @apply bg-[#050505] text-white font-sans antialiased;
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-600;
+}
+
+.mint-card {
+  @apply relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 transition-all duration-300 hover:border-blue-500/50 hover:bg-white/10;
+}
+
+.btn-primary {
+  @apply flex items-center justify-center rounded-full bg-blue-600 px-8 py-3 font-semibold text-white transition-all hover:bg-blue-700 active:scale-95 disabled:opacity-50;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
